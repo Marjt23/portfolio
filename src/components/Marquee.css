@@ -1,0 +1,36 @@
+/* Marquee Ribbon */
+.marquee-ribbon {
+  background-color: var(--color-accent);
+  padding: 18px 0;
+  overflow: hidden;
+  display: flex;
+  width: 100%;
+}
+
+.marquee-track {
+  display: flex;
+  white-space: nowrap;
+  animation: marquee 22s linear infinite;
+  gap: 0;
+}
+
+.marquee-item {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  padding-right: 36px;
+}
+
+.marquee-item span {
+  font-family: var(--font-title);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--color-primary);
+}
+
+.marquee-star {
+  color: var(--color-primary);
+  font-size: 22px;
+  line-height: 1;
+  flex-shrink: 0;
+}

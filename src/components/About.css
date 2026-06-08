@@ -1,0 +1,183 @@
+/* About */
+.about {
+  background-color: var(--color-primary);
+  color: #fff;
+  padding: 100px 0;
+  overflow: hidden;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 80px;
+  align-items: center;
+}
+
+/* Left Visual */
+.about-visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.about-avatar-ring {
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  padding: 6px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.about-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.skill-tag {
+  position: absolute;
+  padding: 7px 16px;
+  border-radius: 500px;
+  font-weight: 700;
+  font-size: 12px;
+  white-space: nowrap;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+  z-index: 4;
+  cursor: default;
+  transition: transform 0.25s ease;
+}
+
+.skill-tag:hover { transform: scale(1.07); }
+
+.tag-uxui       { background: var(--color-accent); color: var(--color-primary); top: 5px;    left: 50%; transform: translateX(-50%); }
+.tag-uxui:hover { transform: translateX(-50%) scale(1.07); }
+.tag-mobile     { background: #2B5540;             color: #fff;                 top: 78px;   left: -25px; }
+.tag-website    { background: var(--color-accent); color: var(--color-primary); top: 68px;   right: -30px; }
+.tag-ds         { background: #2B5540;             color: #fff;                 bottom: 78px; left: -30px; }
+.tag-proto      { background: #2B5540;             color: #fff;                 bottom: 70px; right: -35px; }
+.tag-dash       { background: var(--color-accent); color: var(--color-primary); bottom: 0;   left: 20px; }
+.tag-wire       { background: #2B5540;             color: #fff;                 bottom: 5px; right: 15px; }
+
+/* Right Content */
+.about-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.about .section-label {
+  color: var(--color-accent);
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.about .section-label::before {
+  content: '';
+  display: block;
+  width: 14px;
+  height: 2px;
+  background: var(--color-accent);
+  border-radius: 2px;
+}
+
+.about-title {
+  font-size: 38px;
+  font-family: var(--font-title);
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.about-title span { color: var(--color-accent); font-style: italic; }
+
+.about-desc {
+  color: #9FBCA9;
+  font-size: 16px;
+  line-height: 1.75;
+  margin-bottom: 40px;
+}
+
+.about-stats {
+  display: flex;
+  gap: 40px;
+  margin-bottom: 48px;
+}
+
+.stat-num {
+  font-family: var(--font-title);
+  font-size: 38px;
+  font-weight: 800;
+  color: var(--color-accent);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.stat-label {
+  font-size: 13px;
+  color: #9FBCA9;
+}
+
+.about-actions {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.btn-cv {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--color-accent);
+  color: var(--color-primary);
+  padding: 14px 32px;
+  border-radius: 500px;
+  font-weight: 700;
+  font-size: 15px;
+  transition: var(--transition-smooth);
+  text-decoration: none;
+}
+
+.btn-cv:hover {
+  background-color: #fff;
+  transform: translateY(-2px);
+}
+
+.btn-cv .icon-circle {
+  width: 24px;
+  height: 24px;
+  background-color: var(--color-primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-fast);
+}
+
+.signature {
+  font-size: 26px;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--color-accent);
+  letter-spacing: 1px;
+  user-select: none;
+  font-family: Georgia, serif;
+}
+
+@media (max-width: 900px) {
+  .about-grid { grid-template-columns: 1fr; gap: 60px; text-align: center; }
+  .about-content { align-items: center; }
+  .about-stats { justify-content: center; }
+  .about-actions { flex-direction: column; }
+  .about-avatar-ring { width: 280px; height: 280px; }
+}

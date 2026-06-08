@@ -1,0 +1,148 @@
+/* Portfolio Section */
+.portfolio {
+  padding: 100px 0;
+  background-color: var(--color-bg);
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+  margin-top: 0;
+}
+
+/* Project Card */
+.project-card {
+  border-radius: 24px;
+  overflow: hidden;
+  background-color: var(--color-card-bg);
+  border: 1px solid var(--color-border);
+  transition: var(--transition-smooth);
+  position: relative;
+  group: true;
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 28px 60px rgba(18, 47, 30, 0.1);
+  border-color: rgba(229, 161, 36, 0.35);
+}
+
+/* Image wrapper with overlay */
+.project-img-wrap {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+}
+
+.project-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project-card:hover .project-img-wrap img {
+  transform: scale(1.05);
+}
+
+/* Hover overlay */
+.project-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(18, 47, 30, 0) 40%,
+    rgba(18, 47, 30, 0.75) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  display: flex;
+  align-items: flex-end;
+  padding: 24px;
+}
+
+.project-card:hover .project-overlay {
+  opacity: 1;
+}
+
+.project-view-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--color-accent);
+  color: var(--color-primary);
+  padding: 10px 20px;
+  border-radius: 500px;
+  font-weight: 700;
+  font-size: 13px;
+  text-decoration: none;
+  transform: translateY(10px);
+  transition: var(--transition-smooth);
+}
+
+.project-card:hover .project-view-btn {
+  transform: translateY(0);
+}
+
+/* Card Body */
+.project-body {
+  padding: 24px 28px 28px;
+}
+
+.project-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.project-tag {
+  padding: 4px 12px;
+  border-radius: 500px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  background-color: rgba(229, 161, 36, 0.12);
+  color: var(--color-accent);
+  border: 1px solid rgba(229, 161, 36, 0.25);
+}
+
+.project-title {
+  font-size: 20px;
+  font-family: var(--font-title);
+  font-weight: 700;
+  color: var(--color-text-dark);
+  margin-bottom: 8px;
+}
+
+.project-desc {
+  font-size: 14px;
+  color: var(--color-text-muted);
+  line-height: 1.65;
+}
+
+/* Featured large card spans full width */
+.project-card.featured {
+  grid-column: 1 / -1;
+}
+
+.project-card.featured .project-img-wrap {
+  aspect-ratio: 21 / 9;
+}
+
+.project-card.featured .project-title {
+  font-size: 24px;
+}
+
+@media (max-width: 768px) {
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+  }
+  .project-card.featured {
+    grid-column: auto;
+  }
+  .project-card.featured .project-img-wrap {
+    aspect-ratio: 16 / 10;
+  }
+}
